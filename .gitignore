@@ -1,0 +1,13 @@
+# Compilados e Binários
+*.exe
+*.o
+*.out
+build/
+
+# IDEs (Configurações locais)
+.idea/
+.vscode/
+.DS_Store
+
+# Pastas temporárias de listas (as que têm nomes longos de download)
+*20250917T*
