@@ -1,0 +1,16 @@
+#include <stdio.h>
+
+void soma_dobro(int *a, int *b, int *resultado) {
+    *a *= 2;
+    *b *= 2;
+    *resultado = *a + *b;
+}
+
+int main() {
+    int A, B, soma;
+    printf("Digite dois inteiros: ");
+    scanf("%d %d", &A, &B);
+    soma_dobro(&A, &B, &soma);
+    printf("Dobro A = %d, Dobro B = %d, Soma = %d\n", A, B, soma);
+    return 0;
+}

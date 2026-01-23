@@ -1,0 +1,36 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int sorteados[6], bilhete[6], *acertos = NULL, qtd_acertos = 0;
+
+    printf("Digite os 6 numeros sorteados: ");
+    for (int i = 0; i < 6; i++)
+        scanf("%d", &sorteados[i]);
+
+    printf("Digite os 6 numeros do seu bilhete: ");
+    for (int i = 0; i < 6; i++)
+        scanf("%d", &bilhete[i]);
+
+    for (int i = 0; i < 6; i++) {
+        for (int j = 0; j < 6; j++) {
+            if (bilhete[i] == sorteados[j]) {
+                qtd_acertos++;
+                acertos = (int *) realloc(acertos, qtd_acertos * sizeof(int));
+                acertos[qtd_acertos - 1] = bilhete[i];
+                break;
+            }
+        }
+    }
+
+    printf("\nNumeros sorteados: ");
+    for (int i = 0; i < 6; i++) printf("%d ", sorteados[i]);
+
+    printf("\nNumeros corretos: ");
+    for (int i = 0; i < qtd_acertos; i++) printf("%d ", acertos[i]);
+
+    printf("\nTotal de acertos: %d\n", qtd_acertos);
+
+    free(acertos);
+    return 0;
+}

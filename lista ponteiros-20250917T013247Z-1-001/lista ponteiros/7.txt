@@ -1,0 +1,14 @@
+#include <stdio.h>
+
+void somar(int *a, int b) {
+    *a = *a + b;
+}
+
+int main() {
+    int A, B;
+    printf("Digite dois inteiros: ");
+    scanf("%d %d", &A, &B);
+    somar(&A, B);
+    printf("A (soma) = %d, B = %d\n", A, B);
+    return 0;
+}

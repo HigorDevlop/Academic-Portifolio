@@ -1,0 +1,18 @@
+#include <stdio.h>
+
+void ordenar(int *a, int *b) {
+    if (*a < *b) {
+        int tmp = *a;
+        *a = *b;
+        *b = tmp;
+    }
+}
+
+int main() {
+    int x, y;
+    printf("Digite dois inteiros: ");
+    scanf("%d %d", &x, &y);
+    ordenar(&x, &y);
+    printf("Maior: %d | Menor: %d\n", x, y);
+    return 0;
+}

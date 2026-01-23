@@ -1,0 +1,16 @@
+#include <stdio.h>
+
+void trocar(int *a, int *b) {
+    int tmp = *a;
+    *a = *b;
+    *b = tmp;
+}
+
+int main() {
+    int x, y;
+    printf("Digite dois inteiros: ");
+    scanf("%d %d", &x, &y);
+    trocar(&x, &y);
+    printf("Trocados: A = %d, B = %d\n", x, y);
+    return 0;
+}

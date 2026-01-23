@@ -1,0 +1,28 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int *vetor = (int *) calloc(1500, sizeof(int));
+    if (!vetor) {
+        printf("Erro ao alocar memoria.\n");
+        return 1;
+    }
+
+    int cont_zeros = 0;
+    for (int i = 0; i < 1500; i++)
+        if (vetor[i] == 0) cont_zeros++;
+    printf("Zeros encontrados: %d\n", cont_zeros);
+
+    for (int i = 0; i < 1500; i++)
+        vetor[i] = i;
+
+    printf("Primeiros 10: ");
+    for (int i = 0; i < 10; i++) printf("%d ", vetor[i]);
+
+    printf("\nUltimos 10: ");
+    for (int i = 1490; i < 1500; i++) printf("%d ", vetor[i]);
+    printf("\n");
+
+    free(vetor);
+    return 0;
+}

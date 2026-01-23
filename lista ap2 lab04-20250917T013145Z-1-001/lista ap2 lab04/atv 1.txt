@@ -1,0 +1,32 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int *vetor;
+    int i;
+
+    // a) Alocação dinâmica
+    vetor = (int *) malloc(5 * sizeof(int));
+    if (vetor == NULL) {
+        printf("Erro ao alocar memoria.\n");
+        return 1;
+    }
+
+    // b) Leitura dos valores
+    printf("Digite 5 numeros inteiros:\n");
+    for (i = 0; i < 5; i++) {
+        scanf("%d", &vetor[i]);
+    }
+
+    // c) Exibição
+    printf("Numeros digitados: ");
+    for (i = 0; i < 5; i++) {
+        printf("%d ", vetor[i]);
+    }
+    printf("\n");
+
+    // d) Liberação
+    free(vetor);
+
+    return 0;
+}

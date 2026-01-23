@@ -1,0 +1,42 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <ctype.h>
+
+char *alocaString(int tamanho) {
+    char *str = (char *) malloc((tamanho + 1) * sizeof(char));
+    if (str == NULL) {
+        printf("Erro ao alocar memoria.\n");
+        exit(1);
+    }
+    return str;
+}
+
+int ehVogal(char c) {
+    c = tolower(c);
+    return (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u');
+}
+
+int main() {
+    int tamanho, i;
+    char *string;
+
+    printf("Digite o tamanho da string: ");
+    scanf("%d", &tamanho);
+    getchar(); // consumir o \n
+
+    string = alocaString(tamanho);
+
+    printf("Digite a string: ");
+    fgets(string, tamanho + 1, stdin);
+
+    printf("String sem vogais: ");
+    for (i = 0; string[i] != '\0'; i++) {
+        if (!ehVogal(string[i])) {
+            printf("%c", string[i]);
+        }
+    }
+    printf("\n");
+
+    free(string);
+    return 0;
+}

@@ -1,0 +1,16 @@
+#include <stdio.h>
+
+void frac(float num, int *inteiro, float *fracao) {
+    *inteiro = (int)num;
+    *fracao = num - *inteiro;
+}
+
+int main() {
+    float n, f;
+    int i;
+    printf("Digite um número: ");
+    scanf("%f", &n);
+    frac(n, &i, &f);
+    printf("Parte inteira = %d, Parte fracionária = %.3f\n", i, f);
+    return 0;
+}

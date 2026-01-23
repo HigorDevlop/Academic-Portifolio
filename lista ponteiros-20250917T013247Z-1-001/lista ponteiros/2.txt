@@ -1,0 +1,12 @@
+#include <stdio.h>
+
+int main() {
+    int a = 1, b = 2;
+
+    if (&a > &b)
+        printf("Maior endereço: &a = %p\n", (void*)&a);
+    else
+        printf("Maior endereço: &b = %p\n", (void*)&b);
+
+    return 0;
+}

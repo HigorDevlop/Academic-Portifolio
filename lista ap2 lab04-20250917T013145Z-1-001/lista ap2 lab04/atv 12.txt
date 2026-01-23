@@ -1,0 +1,46 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct {
+    int codigo;
+    char nome[51];
+    int quantidade;
+    float preco;
+} Produto;
+
+int main() {
+    int n, idxMaiorPreco = 0, idxMaiorQtd = 0;
+    Produto *produtos;
+
+    printf("Digite o numero de produtos: ");
+    scanf("%d", &n);
+
+    produtos = (Produto *) malloc(n * sizeof(Produto));
+    if (!produtos) {
+        printf("Erro ao alocar memoria.\n");
+        return 1;
+    }
+
+    for (int i = 0; i < n; i++) {
+        printf("\nProduto %d\n", i + 1);
+        printf("Codigo: ");
+        scanf("%d", &produtos[i].codigo);
+        printf("Nome: ");
+        scanf("%s", produtos[i].nome);
+        printf("Quantidade: ");
+        scanf("%d", &produtos[i].quantidade);
+        printf("Preco: ");
+        scanf("%f", &produtos[i].preco);
+
+        if (produtos[i].preco > produtos[idxMaiorPreco].preco)
+            idxMaiorPreco = i;
+        if (produtos[i].quantidade > produtos[idxMaiorQtd].quantidade)
+            idxMaiorQtd = i;
+    }
+
+    printf("\nProduto mais caro: %s (R$ %.2f)\n", produtos[idxMaiorPreco].nome, produtos[idxMaiorPreco].preco);
+    printf("Produto com maior quantidade: %s (%d unidades)\n", produtos[idxMaiorQtd].nome, produtos[idxMaiorQtd].quantidade);
+
+    free(produtos);
+    return 0;
+}
