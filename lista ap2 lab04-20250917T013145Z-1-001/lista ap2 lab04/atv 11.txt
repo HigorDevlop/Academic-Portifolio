@@ -1,0 +1,41 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct {
+    int matricula;
+    char sobrenome[50];
+    int anoNascimento;
+} Aluno;
+
+int main() {
+    int n;
+    Aluno *alunos;
+
+    printf("Digite o numero de alunos: ");
+    scanf("%d", &n);
+
+    alunos = (Aluno *) malloc(n * sizeof(Aluno));
+    if (!alunos) {
+        printf("Erro ao alocar memoria.\n");
+        return 1;
+    }
+
+    for (int i = 0; i < n; i++) {
+        printf("\nAluno %d\n", i + 1);
+        printf("Matricula: ");
+        scanf("%d", &alunos[i].matricula);
+        printf("Sobrenome: ");
+        scanf("%s", alunos[i].sobrenome);
+        printf("Ano de nascimento: ");
+        scanf("%d", &alunos[i].anoNascimento);
+    }
+
+    printf("\n--- Dados dos alunos ---\n");
+    for (int i = 0; i < n; i++) {
+        printf("%d - %s - %d\n", alunos[i].matricula, alunos[i].sobrenome, alunos[i].anoNascimento);
+    }
+
+    free(alunos);
+    return 0;
+}
+ 

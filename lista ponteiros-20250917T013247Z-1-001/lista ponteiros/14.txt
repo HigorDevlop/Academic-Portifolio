@@ -1,0 +1,21 @@
+#include <stdio.h>
+
+void ler_notas(float *n1, float *n2) {
+    do {
+        printf("Nota 1 (0-10): "); scanf("%f", n1);
+        printf("Nota 2 (0-10): "); scanf("%f", n2);
+    } while (*n1 < 0 || *n1 > 10 || *n2 < 0 || *n2 > 10);
+}
+
+void calcular_medias(float n1, float n2, float *media, float *ponderada) {
+    *media = (n1 + n2) / 2;
+    *ponderada = (n1 + 2 * n2) / 3;
+}
+
+int main() {
+    float a, b, m, mp;
+    ler_notas(&a, &b);
+    calcular_medias(a, b, &m, &mp);
+    printf("Média simples: %.2f, Média ponderada: %.2f\n", m, mp);
+    return 0;
+}

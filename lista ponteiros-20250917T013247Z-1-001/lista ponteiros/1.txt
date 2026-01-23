@@ -1,0 +1,20 @@
+#include <stdio.h>
+
+int main() {
+    int x = 10;
+    float y = 5.5;
+    char z = 'A';
+
+    int *px = &x;
+    float *py = &y;
+    char *pz = &z;
+
+    printf("Antes:\nint = %d, float = %.2f, char = %c\n", x, y, z);
+
+    *px = 20;
+    *py = 3.14;
+    *pz = 'B';
+
+    printf("Depois:\nint = %d, float = %.2f, char = %c\n", x, y, z);
+    return 0;
+}
