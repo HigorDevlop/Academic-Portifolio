@@ -2,6 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+//BOA HIGÃOOO
+
 #define MAX_ESTATICA 10 // Capacidade da fila estática auxiliar
 
 // Estrutura para a Ordem de Serviço (OS)
